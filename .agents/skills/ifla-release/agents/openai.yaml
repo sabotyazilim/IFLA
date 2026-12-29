@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Yayın kontrolü"
+  short_description: "Yayın adayının hazır olup olmadığını değerlendir"
+  default_prompt: "$ifla-release ile yayın adayını denetle ve engelleri kanıtlarıyla bildir."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

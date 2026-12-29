@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "remove": ["build-notes.txt"],
+  "denyPaths": ["private/algorithm.js"],
+  "denySha256": []
+}

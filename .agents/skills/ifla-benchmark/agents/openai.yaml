@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Koruma karşılaştırması"
+  short_description: "Korumasız, BLA ve IFLA ölçümlerini karşılaştır"
+  default_prompt: "$ifla-benchmark ile kayıtlı üç sürümün performans ve ajan sonuçlarını karşılaştır."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

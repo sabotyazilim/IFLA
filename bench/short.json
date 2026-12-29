@@ -1,0 +1,283 @@
+{
+  "reference": "37dddd421091399f88604660711e1c55ea304580",
+  "node": "v24.14.1",
+  "electron": "45.6.1",
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500H",
+  "rows": [
+    {
+      "variant": "baseline",
+      "bytes": 1716,
+      "rendererDigest": "fe8f5e7830f78892c5fe38f88d3b6789dbebf3cc4a08344b6348d7bac37a59d9",
+      "tasks": [
+        true,
+        true,
+        true
+      ],
+      "found": [
+        true,
+        true
+      ],
+      "analysisMs": [
+        2.3852,
+        1.5647,
+        1.6136,
+        1.6793,
+        1.6589,
+        1.5586,
+        1.9229,
+        1.4776,
+        1.5254,
+        1.9481,
+        1.8188,
+        1.8268,
+        1.8504,
+        2.0556,
+        1.9769,
+        1.9239,
+        1.9894,
+        1.7013,
+        1.7354,
+        1.9286,
+        1.742,
+        2.7659,
+        1.885,
+        1.8032,
+        2.7346,
+        1.6766,
+        1.4655,
+        2.4884,
+        1.8799,
+        1.5921
+      ],
+      "runs": [
+        {
+          "ok": true,
+          "cpuMs": 280,
+          "rssKiB": 318512,
+          "startupMs": 284
+        },
+        {
+          "ok": true,
+          "cpuMs": 311,
+          "rssKiB": 320896,
+          "startupMs": 303
+        },
+        {
+          "ok": true,
+          "cpuMs": 140,
+          "rssKiB": 315408,
+          "startupMs": 255
+        },
+        {
+          "ok": true,
+          "cpuMs": 171,
+          "rssKiB": 295064,
+          "startupMs": 245
+        },
+        {
+          "ok": true,
+          "cpuMs": 233,
+          "rssKiB": 320644,
+          "startupMs": 274
+        },
+        {
+          "ok": true,
+          "cpuMs": 312,
+          "rssKiB": 317948,
+          "startupMs": 281
+        }
+      ],
+      "summary": {
+        "analysisMs": 1.823,
+        "successfulRuns": 6,
+        "startupMs": 277.5,
+        "cpuMs": 256.5,
+        "rssKiB": 318230
+      }
+    },
+    {
+      "variant": "bla",
+      "bytes": 91952,
+      "rendererDigest": "a4afd5e4b6bbf1ee6f0157ffacd1b7ad38e0db8a758b138582fedf328d0e1594",
+      "tasks": [
+        true,
+        true,
+        true
+      ],
+      "found": [
+        false,
+        true
+      ],
+      "analysisMs": [
+        2.0916,
+        1.7869,
+        1.7228,
+        1.6244,
+        1.7831,
+        1.8825,
+        1.7669,
+        1.8729,
+        1.5277,
+        1.9688,
+        1.7458,
+        1.6723,
+        2.1132,
+        1.7938,
+        1.8487,
+        1.8649,
+        2.6366,
+        1.7396,
+        1.8554,
+        1.5579,
+        1.7462,
+        2.0797,
+        1.7244,
+        1.7487,
+        1.7218,
+        2.7044,
+        1.7257,
+        1.7684,
+        1.8818,
+        1.6507
+      ],
+      "runs": [
+        {
+          "ok": true,
+          "cpuMs": 296,
+          "rssKiB": 319432,
+          "startupMs": 257
+        },
+        {
+          "ok": true,
+          "cpuMs": 171,
+          "rssKiB": 316468,
+          "startupMs": 243
+        },
+        {
+          "ok": true,
+          "cpuMs": 374,
+          "rssKiB": 318888,
+          "startupMs": 261
+        },
+        {
+          "ok": true,
+          "cpuMs": 327,
+          "rssKiB": 324148,
+          "startupMs": 293
+        },
+        {
+          "ok": true,
+          "cpuMs": 265,
+          "rssKiB": 316312,
+          "startupMs": 253
+        },
+        {
+          "ok": true,
+          "cpuMs": 249,
+          "rssKiB": 298972,
+          "startupMs": 268
+        }
+      ],
+      "summary": {
+        "analysisMs": 1.776,
+        "successfulRuns": 6,
+        "startupMs": 259,
+        "cpuMs": 280.5,
+        "rssKiB": 317678
+      }
+    },
+    {
+      "variant": "ifla",
+      "bytes": 1896,
+      "rendererDigest": "140a24a49db97adcfb86b818b7972aaa9b577afa42c75c2e043dc835ab02dd46",
+      "tasks": [
+        true,
+        true,
+        true
+      ],
+      "found": [
+        false,
+        false
+      ],
+      "analysisMs": [
+        0.8441,
+        0.7032,
+        0.6977,
+        0.7069,
+        0.6982,
+        0.8059,
+        0.7667,
+        0.7401,
+        0.683,
+        0.8049,
+        0.7135,
+        0.6789,
+        0.8291,
+        0.6862,
+        0.909,
+        0.7176,
+        0.764,
+        0.8128,
+        0.6591,
+        0.7439,
+        1.1229,
+        0.8866,
+        0.7511,
+        0.834,
+        0.7632,
+        0.7445,
+        0.6576,
+        0.7261,
+        0.9563,
+        0.7187
+      ],
+      "runs": [
+        {
+          "ok": true,
+          "cpuMs": 265,
+          "rssKiB": 319644,
+          "startupMs": 288
+        },
+        {
+          "ok": true,
+          "cpuMs": 280,
+          "rssKiB": 318100,
+          "startupMs": 279
+        },
+        {
+          "ok": true,
+          "cpuMs": 171,
+          "rssKiB": 315520,
+          "startupMs": 243
+        },
+        {
+          "ok": true,
+          "cpuMs": 202,
+          "rssKiB": 319864,
+          "startupMs": 284
+        },
+        {
+          "ok": true,
+          "cpuMs": 234,
+          "rssKiB": 318724,
+          "startupMs": 253
+        },
+        {
+          "ok": true,
+          "cpuMs": 202,
+          "rssKiB": 309208,
+          "startupMs": 249
+        }
+      ],
+      "summary": {
+        "analysisMs": 0.744,
+        "successfulRuns": 6,
+        "startupMs": 266,
+        "cpuMs": 218,
+        "rssKiB": 318412
+      }
+    }
+  ]
+}

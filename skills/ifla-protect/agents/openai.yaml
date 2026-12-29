@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Paket koruma"
+  short_description: "Değişiklikleri incele ve ayrı kopya hazırla"
+  default_prompt: "$ifla-protect ile değişiklikleri önizle ve engelleri bildir."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

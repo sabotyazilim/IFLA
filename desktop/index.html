@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>IFLA · Yayın denetimi</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="31" height="34" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z" fill="#b9f2d6"/><path d="m9 17 5 5 10-11" fill="none" stroke="#112d35" stroke-width="3.4"/></svg> IFLA</div>
+<div class="mode"><i></i> Yerel oturum</div>
+<button id="verify">İmzalı paketi doğrula</button>
+</header>
+<main>
+<div class="intro"><div><h1>Yayın denetimi</h1><p>Paketi inceleyin ve değişiklikleri imzalamadan önce kontrol edin.</p></div><button id="reset">Sıfırla</button></div>
+<div class="layout">
+<aside>
+<h2>Kaynak ve politika</h2>
+<label>Uygulama veya dosya</label>
+<div id="input" class="value">Kaynak seçilmedi</div>
+<div class="pair"><button id="folder">Klasör seç</button><button id="file">Dosya seç</button></div>
+<label>Güvenlik politikası</label>
+<div id="policyName" class="value">Politika seçilmedi</div>
+<button id="policy">JSON dosyası seç</button>
+<hr>
+<button id="inspect">Kaynağı tara</button>
+<button id="review" class="primary">Değişiklikleri önizle</button>
+<button id="build">İmzalı kopya oluştur</button>
+<p>Özgün dosyalar korunur. İmzalama için başarılı bir önizleme gerekir.</p>
+</aside>
+<section>
+<div class="status"><h2 id="heading">Denetim sonucu</h2><span id="state" role="status">Bekliyor</span></div>
+<div class="stats">
+<div>Dosya<strong id="files">—</strong></div><div>Boyut<strong id="bytes">—</strong></div><div>Kayıt<strong id="count">—</strong></div>
+</div>
+<div id="detail" aria-live="polite"></div>
+<div class="table">
+<table><thead><tr><th>Dosya yolu</th><th>Durum</th></tr></thead><tbody></tbody></table>
+<div id="empty">Bir klasör veya dosya seçerek başlayın.</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

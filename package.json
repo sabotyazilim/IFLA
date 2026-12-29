@@ -1,0 +1,93 @@
+{
+  "name": "ifla",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "bin": {
+    "ifla": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./plugins": {
+      "types": "./dist/plugins.d.ts",
+      "import": "./dist/plugins.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
+    },
+    "./os-key": {
+      "types": "./dist/os-key.d.ts",
+      "import": "./dist/os-key.js"
+    },
+    "./security": {
+      "types": "./dist/security.d.ts",
+      "import": "./dist/security.js"
+    },
+    "./updates": {
+      "types": "./dist/updates.d.ts",
+      "import": "./dist/updates.js"
+    },
+    "./packagers": {
+      "types": "./dist/packagers.d.ts",
+      "import": "./dist/packagers.js"
+    },
+    "./forge": {
+      "types": "./dist/forge.d.ts",
+      "import": "./dist/forge.js"
+    }
+  },
+  "files": [
+    "dist",
+    "desktop",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "release:check": "npm test && npm run check:package && npm run smoke:package && npm audit --omit=dev --audit-level=moderate",
+    "desktop": "npm run build && electron desktop/main.cjs",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "bench:scale": "npm run build && node bench/scale.mjs",
+    "bench:prepare": "node bench/prepare.mjs",
+    "bench:soak": "npm run build && node bench/compare.mjs soak",
+    "bench:models": "npm run build && node bench/compare.mjs models",
+    "bench": "npm run build && node bench/compare.mjs",
+    "test:core": "npm run build && node --test test/core.test.mjs"
+  },
+  "devDependencies": {
+    "@electron-forge/core": "8.0.1",
+    "@types/node": "24.10.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "rollup": "5.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "webpack": "5.114.1"
+  },
+  "overrides": {
+    "@tufjs/models": { "minimatch": "11.0.10" }
+  },
+  "dependencies": {
+    "@electron/asar": "4.3.4",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@tufjs/canonical-json": "2.0.0",
+    "@tufjs/models": "4.1.1",
+    "acorn": "8.19.2",
+    "parse5": "8.1.1",
+    "tuf-js": "5.0.1",
+    "zod": "4.6.7"
+  }
+}

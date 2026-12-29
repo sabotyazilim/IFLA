@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Bütünlük doğrulama"
+  short_description: "İmzayı ve dosya değişikliklerini doğrula"
+  default_prompt: "$ifla-integrity ile imzalı çıktının bütünlüğünü ve plana uygunluğunu doğrula."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

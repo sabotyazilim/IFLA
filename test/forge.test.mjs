@@ -1,0 +1,100 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateKeyPairSync } from 'node:crypto';
+import * as fs from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import * as asar from '@electron/asar';
+import { api as forge } from '@electron-forge/core';
+import { createForgeHooks } from '../dist/forge.js';
+import { verify } from '../dist/core.js';
+
+async function fixture(t) {
+  const root = await fs.mkdtemp(join(tmpdir(), 'ifla-forge-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const input = join(root, 'input');
+  const policy = join(root, 'policy.json');
+  const signingKey = join(root, 'private.pem');
+  const publicKey = join(root, 'public.pem');
+  const attestationsDir = join(root, 'attestations');
+  await fs.cp(resolve('examples/electron-app'), input, { recursive: true });
+  await fs.mkdir(attestationsDir);
+  await fs.writeFile(policy, JSON.stringify({ version: 1, remove: ['build-notes.txt'] }));
+  const keys = generateKeyPairSync('ed25519');
+  await fs.writeFile(signingKey, keys.privateKey.export({ format: 'pem', type: 'pkcs8' }));
+  await fs.writeFile(publicKey, keys.publicKey.export({ format: 'pem', type: 'spki' }));
+  return { root, input, policy, signingKey, publicKey, attestationsDir };
+}
+
+test('Forge hooks refuse blocked packages and unsafe result layouts', async t => {
+  const f = await fixture(t);
+  const reports = [];
+  const hooks = createForgeHooks({ ...f, onPreview: (report, context) => reports.push({ report, context }) });
+  await fs.writeFile(f.policy, JSON.stringify({ version: 1, remove: ['build-notes.txt'], denyPaths: ['build-notes.txt'] }));
+  await assert.rejects(hooks.packageAfterCopy({}, f.input, '45.6.1', process.platform, process.arch));
+  assert.ok(await fs.stat(join(f.input, 'build-notes.txt')));
+  assert.equal(reports[0].context.stage, 'packageAfterCopy');
+  assert.equal(reports[0].report.blocked.length, 1);
+  await assert.rejects(hooks.postPackage({}, { platform: process.platform, arch: process.arch, outputPaths: [] }));
+  await assert.rejects(hooks.postPackage({}, { platform: process.platform, arch: process.arch, outputPaths: [f.input, f.input] }));
+  const inside = createForgeHooks({ ...f, attestationsDir: f.input });
+  await assert.rejects(inside.postPackage({}, { platform: process.platform, arch: process.arch, outputPaths: [f.input] }));
+});
+
+test('Forge hooks remove from scratch and seal the final ASAR separately', async t => {
+  const f = await fixture(t);
+  const scratch = join(f.root, 'scratch');
+  const bundle = join(f.root, 'bundle');
+  await fs.cp(f.input, scratch, { recursive: true });
+  await fs.mkdir(join(bundle, 'resources'), { recursive: true });
+  const reports = [];
+  const hooks = createForgeHooks({ ...f, onPreview: (_report, context) => reports.push(context.stage) });
+  await hooks.packageAfterCopy({}, scratch, '45.6.1', 'win32', 'x64');
+  assert.ok(await fs.stat(join(f.input, 'build-notes.txt')));
+  await assert.rejects(fs.stat(join(scratch, 'build-notes.txt')), { code: 'ENOENT' });
+  const archive = join(bundle, 'resources', 'app.asar');
+  await asar.createPackage(scratch, archive);
+  const bytes = await fs.readFile(archive);
+  await hooks.postPackage({}, { platform: 'win32', arch: 'x64', outputPaths: [bundle] });
+  assert.deepEqual(reports, ['packageAfterCopy', 'postPackage']);
+  assert.deepEqual(await fs.readFile(archive), bytes);
+  const attestation = join(f.attestationsDir, 'bundle-win32-x64.ifla');
+  await verify({ output: attestation, publicKey: f.publicKey, asar: archive });
+  assert.deepEqual(await fs.readFile(join(attestation, 'app', 'app.asar')), bytes);
+  const tampered = join(f.root, 'tampered.asar');
+  await fs.copyFile(archive, tampered);
+  await fs.appendFile(tampered, 'tamper');
+  await assert.rejects(verify({ output: attestation, publicKey: f.publicKey, asar: tampered }));
+});
+
+test('real Electron Forge package invokes both IFLA lifecycle hooks', { timeout: 180000 }, async t => {
+  const f = await fixture(t);
+  const config = join(f.root, 'forge.config.mjs');
+  const outDir = join(f.root, 'packages');
+  const packagePath = join(f.input, 'package.json');
+  const packageJson = JSON.parse(await fs.readFile(packagePath, 'utf8'));
+  packageJson.devDependencies = { electron: '45.6.1' };
+  packageJson.config = { forge: config };
+  await fs.writeFile(packagePath, JSON.stringify(packageJson));
+  const packagerConfig = { asar: true, prune: false };
+  if (process.env.IFLA_TEST_ELECTRON_ZIP_DIR) packagerConfig.electronZipDir = process.env.IFLA_TEST_ELECTRON_ZIP_DIR;
+  const forgeModule = pathToFileURL(resolve('dist/forge.js')).href;
+  await fs.writeFile(config, `import { createForgeHooks } from ${JSON.stringify(forgeModule)};\nexport default { packagerConfig: ${JSON.stringify(packagerConfig)}, hooks: createForgeHooks(${JSON.stringify({ policy: f.policy, signingKey: f.signingKey, attestationsDir: f.attestationsDir })}) };\n`);
+  const results = await forge.package({ dir: f.input, outDir, platform: process.platform, arch: process.arch, interactive: false });
+  assert.equal(results.length, 1);
+  const bundle = results[0].packagedPath;
+  const archive = join(bundle, 'resources', 'app.asar');
+  assert.ok(!asar.listPackage(archive).some(path => path.replaceAll('\\', '/').endsWith('/build-notes.txt')));
+  assert.ok(await fs.stat(join(f.input, 'build-notes.txt')));
+  const attestation = join(f.attestationsDir, `${basename(bundle)}-${process.platform}-${process.arch}.ifla`);
+  await verify({ output: attestation, publicKey: f.publicKey, asar: archive });
+  const cliResult = execFileSync(process.execPath, [resolve('dist/cli.js'), 'verify', attestation, '--public-key', f.publicKey, '--asar', archive], { encoding: 'utf8', windowsHide: true });
+  assert.ok(JSON.parse(cliResult).files > 0);
+  assert.deepEqual(await fs.readFile(join(attestation, 'app', 'app.asar')), await fs.readFile(archive));
+  const tampered = join(f.root, 'forge-tampered.asar');
+  await fs.copyFile(archive, tampered);
+  await fs.appendFile(tampered, 'tamper');
+  await assert.rejects(verify({ output: attestation, publicKey: f.publicKey, asar: tampered }));
+});

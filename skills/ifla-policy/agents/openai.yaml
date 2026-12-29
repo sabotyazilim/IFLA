@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Güvenlik politikası"
+  short_description: "Profilleri karşılaştır ve v2 kuralı tasarla"
+  default_prompt: "$ifla-policy ile mevcut profilleri karşılaştır ve uygun politika taslağını öner."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

@@ -1,0 +1,153 @@
+{
+  "before": {
+    "foundIn": [
+      [
+        "renderer.js",
+        "renderer.js.map"
+      ],
+      [
+        "build-notes.txt"
+      ]
+    ],
+    "hashes": {
+      "build-notes.txt": "491bc3d538bfb264472f978658cd48b5b4ef480b0bd26d05319e5c5c438da051",
+      "index.html": "37b3f518e85a583292fd566a9d692d6196637e9a4d9901d2a4c09b7cf19bd67a",
+      "main.cjs": "8a14e8b8e17f5891088d0ae12e3924c29f85749d7aaee0794eb643db297e77ad",
+      "package.json": "c811bf6977c9e6326e9a9306d3f50fb8964160e795d5920dff618cc116c5e5dd",
+      "renderer.js": "fe8f5e7830f78892c5fe38f88d3b6789dbebf3cc4a08344b6348d7bac37a59d9",
+      "renderer.js.map": "c43f34996f2d023d9ff63fd41d587ab710d92b708247a8186de288051197adbe"
+    }
+  },
+  "results": [
+    {
+      "n": 0,
+      "redactSensitiveComments": false,
+      "removeMap": false,
+      "removeNote": false,
+      "blocked": [
+        {
+          "path": "renderer.js",
+          "reason": "sensitive-comment"
+        },
+        {
+          "path": "renderer.js.map",
+          "reason": "sensitive-map"
+        }
+      ],
+      "redacted": [],
+      "noOutput": true
+    },
+    {
+      "n": 1,
+      "redactSensitiveComments": false,
+      "removeMap": false,
+      "removeNote": true,
+      "blocked": [
+        {
+          "path": "renderer.js",
+          "reason": "sensitive-comment"
+        },
+        {
+          "path": "renderer.js.map",
+          "reason": "sensitive-map"
+        }
+      ],
+      "redacted": [],
+      "noOutput": true
+    },
+    {
+      "n": 2,
+      "redactSensitiveComments": false,
+      "removeMap": true,
+      "removeNote": false,
+      "blocked": [
+        {
+          "path": "renderer.js",
+          "reason": "sensitive-comment"
+        }
+      ],
+      "redacted": [],
+      "noOutput": true
+    },
+    {
+      "n": 3,
+      "redactSensitiveComments": false,
+      "removeMap": true,
+      "removeNote": true,
+      "blocked": [
+        {
+          "path": "renderer.js",
+          "reason": "sensitive-comment"
+        }
+      ],
+      "redacted": [],
+      "noOutput": true
+    },
+    {
+      "n": 4,
+      "redactSensitiveComments": true,
+      "removeMap": false,
+      "removeNote": false,
+      "blocked": [
+        {
+          "path": "renderer.js.map",
+          "reason": "sensitive-map"
+        }
+      ],
+      "redacted": [
+        "renderer.js"
+      ],
+      "noOutput": true
+    },
+    {
+      "n": 5,
+      "redactSensitiveComments": true,
+      "removeMap": false,
+      "removeNote": true,
+      "blocked": [
+        {
+          "path": "renderer.js.map",
+          "reason": "sensitive-map"
+        }
+      ],
+      "redacted": [
+        "renderer.js"
+      ],
+      "noOutput": true
+    },
+    {
+      "n": 6,
+      "redactSensitiveComments": true,
+      "removeMap": true,
+      "removeNote": false,
+      "blocked": [],
+      "redacted": [
+        "renderer.js"
+      ],
+      "foundIn": [
+        [],
+        [
+          "build-notes.txt"
+        ]
+      ],
+      "verified": true,
+      "screenOK": true
+    },
+    {
+      "n": 7,
+      "redactSensitiveComments": true,
+      "removeMap": true,
+      "removeNote": true,
+      "blocked": [],
+      "redacted": [
+        "renderer.js"
+      ],
+      "foundIn": [
+        [],
+        []
+      ],
+      "verified": true,
+      "screenOK": true
+    }
+  ]
+}

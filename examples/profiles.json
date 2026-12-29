@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "active": "release",
+  "profiles": {
+    "development": { "denyPaths": ["private/algorithm.js"] },
+    "release": {
+      "required": ["index.html"],
+      "remove": ["build-notes.txt"],
+      "denyGlobs": ["private/**", "**/*.pem"],
+      "blockFindings": ["format-mismatch", "invalid-structure", "unsafe-archive", "format-limit", "remote-script", "debug-metadata", "private-key", "plaintext-secret", "environment", "embedded-source", "debug-symbols", "invalid-map"],
+      "maxFileBytes": 8388608
+    }
+  }
+}

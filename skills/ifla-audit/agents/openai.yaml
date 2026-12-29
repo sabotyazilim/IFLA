@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Paket denetimi"
+  short_description: "Sırları ve tarama boşluklarını incele"
+  default_prompt: "$ifla-audit ile paketteki hassas bilgi risklerini ve denetlenemeyen bölümleri raporla."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"

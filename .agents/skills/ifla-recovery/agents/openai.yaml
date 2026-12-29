@@ -1,0 +1,10 @@
+interface:
+  display_name: "IFLA · Paket kurtarma"
+  short_description: "Güvenilir yedeği kontrol et ve geri yükle"
+  default_prompt: "$ifla-recovery ile bozuk paketi değerlendir ve doğrulanabilir kurtarma seçeneklerini göster."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifla"
+      description: "Yerel IFLA paket ve politika denetimleri"
+      transport: "stdio"
